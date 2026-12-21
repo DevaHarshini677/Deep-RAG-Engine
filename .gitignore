@@ -1,0 +1,18 @@
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# API keys and secrets
+.env
+
+# Uploaded documents
+data/documents/
+
+# Generated vector indexes
+data/vector_index/
+
+# Testing cache
+.pytest_cache/
