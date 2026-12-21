@@ -8,9 +8,10 @@ print("Initializing Deep RAG Engine...")
 
 retriever = Retriever(
     chunk_size=10,
-    overlap=2
+    overlap=2,
+    chunking_method="fixed",
+    enable_duplicate_detection=False
 )
-
 # Test single document indexing
 
 count = retriever.index_document(
