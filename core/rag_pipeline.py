@@ -1,9 +1,9 @@
-
 from core.retriever import Retriever
 from core.llm import GeminiLLM
 from core.prompt_builder import PromptBuilder
 from core.query_rewriter import QueryRewriter
 from core.relevance_filter import RelevanceFilter
+from core.citation_normalizer import CitationNormalizer
 from core.citation_validator import CitationValidator
 from core.grounding_validator import GroundingValidator
 
@@ -100,6 +100,8 @@ class RAGPipeline:
         self.enable_citation_validation = (
             enable_citation_validation
         )
+
+        self.citation_normalizer = CitationNormalizer()
 
         self.citation_validator = CitationValidator(
             require_citations=True
@@ -331,7 +333,8 @@ class RAGPipeline:
 
         results = self.retriever.retrieve(
             retrieval_query,
-            top_k=top_k
+            top_k=top_k,
+            rerank_query=original_query
         )
 
         if not results:
@@ -383,6 +386,12 @@ class RAGPipeline:
 
         generated_answer = self.llm.generate(
             prompt
+        )
+
+        # Normalize grouped citations before validation
+
+        generated_answer = self.citation_normalizer.normalize(
+            generated_answer
         )
 
         # Citation validation

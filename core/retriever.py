@@ -437,7 +437,8 @@ class Retriever:
         query,
         top_k=3,
         mode=None,
-        rerank=None
+        rerank=None,
+        rerank_query=None
     ):
 
         if not query.strip():
@@ -491,8 +492,11 @@ class Retriever:
 
         if rerank:
 
+            if rerank_query is None:
+                rerank_query = query
+
             return self.rerank_results(
-                query,
+                rerank_query,
                 results,
                 top_k=top_k
             )
