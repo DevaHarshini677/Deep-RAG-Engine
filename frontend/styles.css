@@ -1,0 +1,230 @@
+
+/* ==========================================
+   DEEP RAG ENGINE - GLOBAL THEME
+   ========================================== */
+
+:root {
+    --app-bg: #0f172a;
+    --sidebar-bg: #111827;
+    --card-bg: #1e293b;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+}
+
+
+/* Application background */
+
+.stApp {
+    background-color: var(--app-bg);
+    color: var(--text-primary);
+}
+
+
+/* Main content spacing */
+
+.block-container {
+    padding-top: 2.5rem;
+    padding-bottom: 2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1500px;
+}
+
+
+/* Header */
+
+[data-testid="stHeader"] {
+    background-color: var(--app-bg);
+}
+
+
+/* Typography */
+
+h1 {
+    color: var(--text-primary) !important;
+    font-size: 2.4rem !important;
+    font-weight: 750 !important;
+    letter-spacing: -1px;
+}
+
+h2, h3 {
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stMarkdownContainer"] p {
+    color: var(--text-primary);
+}
+
+[data-testid="stCaptionContainer"] p {
+    color: var(--text-secondary);
+}
+
+
+/* Sidebar */
+
+[data-testid="stSidebar"] {
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+}
+
+[data-testid="stSidebar"] h1 {
+    font-size: 1.5rem !important;
+}
+
+[data-testid="stSidebar"] h3 {
+    font-size: 1rem !important;
+}
+
+
+/* Dashboard metric cards */
+
+[data-testid="stMetric"] {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 18px;
+    min-height: 115px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+[data-testid="stMetricValue"] {
+    color: #60a5fa;
+    font-weight: 700;
+    font-size: 1.8rem;
+}
+
+
+/* Buttons */
+
+.stButton > button {
+    background-color: var(--accent);
+    color: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: 600;
+    min-height: 40px;
+    transition: background-color 0.2s ease;
+}
+
+.stButton > button:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    color: #ffffff;
+    border-color: #60a5fa;
+}
+
+.stButton > button:disabled {
+    background-color: #334155;
+    color: #94a3b8;
+    opacity: 0.7;
+}
+
+
+/* File uploader */
+
+[data-testid="stFileUploaderDropzone"] {
+    background-color: var(--card-bg);
+    border: 1px dashed #64748b;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+
+/* Navigation tabs */
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: var(--text-secondary);
+    background-color: transparent;
+    padding: 10px 16px;
+    border-radius: 8px 8px 0 0;
+    font-weight: 500;
+}
+
+.stTabs [aria-selected="true"] {
+    color: #60a5fa !important;
+    background-color: var(--card-bg);
+}
+
+.stTabs [data-baseweb="tab-highlight"] {
+    background-color: var(--accent);
+}
+
+
+/* Chat messages */
+
+[data-testid="stChatMessage"] {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+
+/* Chat input */
+
+[data-testid="stChatInput"] {
+    border-radius: 12px;
+}
+
+
+/* Alerts */
+
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+
+/* Expanders */
+
+[data-testid="stExpander"] {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+
+/* Dividers */
+
+hr {
+    border-color: var(--border-color) !important;
+    margin-top: 1rem !important;
+    margin-bottom: 1rem !important;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+
+    .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    h1 {
+        font-size: 1.8rem !important;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 12px;
+        min-height: 95px;
+    }
+
+    [data-testid="stMetricValue"] {
+        font-size: 1.4rem;
+    }
+}
