@@ -1,5 +1,14 @@
 
+import os
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
+
+CLOUD_MODE = (
+    os.getenv("DEEP_RAG_MODE", "local").lower()
+    == "cloud"
+)
 
 
 # Project root directory
@@ -20,7 +29,11 @@ DATA_DIR = BASE_DIR / "data"
 
 DOCUMENTS_DIR = DATA_DIR / "documents"
 
-VECTOR_INDEX_DIR = DATA_DIR / "vector_index"
+VECTOR_INDEX_DIR = (
+    DATA_DIR / "vector_index" / "cloud"
+    if CLOUD_MODE
+    else DATA_DIR / "vector_index"
+)
 
 
 # Document upload configuration
@@ -31,7 +44,7 @@ ALLOWED_EXTENSIONS = {
     ".txt"
 }
 
-MAX_UPLOAD_SIZE_MB = 20
+MAX_UPLOAD_SIZE_MB = 5 if CLOUD_MODE else 20
 
 MAX_UPLOAD_SIZE_BYTES = (
     MAX_UPLOAD_SIZE_MB * 1024 * 1024
@@ -50,7 +63,7 @@ MAX_TOP_K = 10
 
 RETRIEVAL_MODE = "hybrid"
 
-ENABLE_RERANKING = True
+ENABLE_RERANKING = not CLOUD_MODE
 
 ENABLE_QUERY_REWRITING = True
 

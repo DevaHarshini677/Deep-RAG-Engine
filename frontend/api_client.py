@@ -9,7 +9,10 @@ import requests
 
 DEFAULT_API_URL = "http://127.0.0.1:8000"
 
-MAX_UPLOAD_SIZE_MB = 20
+MAX_UPLOAD_SIZE_MB = (
+    5 if os.getenv("DEEP_RAG_MODE", "local").lower()
+    == "cloud" else 20
+)
 MAX_UPLOAD_SIZE_BYTES = MAX_UPLOAD_SIZE_MB * 1024 * 1024
 
 ALLOWED_EXTENSIONS = {".pdf", ".txt", ".docx"}
@@ -42,6 +45,10 @@ class DeepRAGClient:
             or DEFAULT_API_URL
         ).rstrip("/")
 
+        self.api_token = os.getenv(
+            "DEEP_RAG_API_TOKEN", ""
+        )
+
         self.connect_timeout = 15
 
         self.default_timeout = 120
@@ -64,6 +71,14 @@ class DeepRAGClient:
     ):
 
         url = f"{self.base_url}{endpoint}"
+
+        headers = dict(kwargs.pop("headers", {}) or {})
+
+        if self.api_token:
+            headers["X-API-Key"] = self.api_token
+
+        kwargs["headers"] = headers
+        kwargs["allow_redirects"] = False
 
         try:
 

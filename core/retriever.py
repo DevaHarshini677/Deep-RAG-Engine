@@ -9,7 +9,6 @@ from core.embeddings import EmbeddingModel
 from core.vector_store import VectorStore
 from core.keyword_search import KeywordSearch
 from core.hybrid_search import HybridSearch
-from core.reranker import Reranker
 from core.duplicate_detector import DuplicateDetector
 
 
@@ -62,8 +61,16 @@ class Retriever:
         self.smart_chunker = SmartChunker(
             chunk_size=chunk_size,
             overlap=overlap,
-            tokenizer=self.embedding_model.model.tokenizer,
-            max_tokens=self.embedding_model.model.max_seq_length
+            tokenizer=(
+                None
+                if self.embedding_model.cloud_mode
+                else self.embedding_model.model.tokenizer
+            ),
+            max_tokens=(
+                256
+                if self.embedding_model.cloud_mode
+                else self.embedding_model.model.max_seq_length
+            )
         )
 
         self.keyword_search = KeywordSearch()
@@ -250,6 +257,18 @@ class Retriever:
 
             return 0
 
+        if self.embedding_model.cloud_mode:
+
+            if len(chunks) > 200:
+                raise ValueError(
+                    "Cloud mode supports up to 200 chunks per document."
+                )
+
+            if self.get_total_chunks() + len(chunks) > 1000:
+                raise ValueError(
+                    "Cloud index capacity of 1000 chunks exceeded."
+                )
+
         # Stage 5: Attach persistent fingerprints
 
         for chunk in chunks:
@@ -423,7 +442,14 @@ class Retriever:
         if not results:
             return []
 
+        if self.embedding_model.cloud_mode:
+            raise RuntimeError(
+                "Cross-Encoder reranking is disabled in cloud mode"
+            )
+
         if self.reranker is None:
+            from core.reranker import Reranker
+
             self.reranker = Reranker()
 
         return self.reranker.rerank(

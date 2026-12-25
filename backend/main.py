@@ -1,4 +1,9 @@
-from fastapi import FastAPI
+import os
+import secrets
+
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+from backend.config import CLOUD_MODE
 
 from backend.routes.health import (
     router as health_router
@@ -24,12 +29,40 @@ app = FastAPI(
     description=(
         "An advanced Retrieval-Augmented Generation "
         "system with intelligent document processing, "
-        "hybrid retrieval, cross-encoder reranking, "
+        "hybrid retrieval, optional reranking, "
         "citation validation, grounding verification "
         "and persistent duplicate detection."
     ),
     version="1.0.0"
 )
+
+
+# Protect cloud API endpoints
+
+@app.middleware("http")
+async def authenticate_request(request: Request, call_next):
+
+    if CLOUD_MODE and request.url.path not in {"/", "/health"}:
+
+        expected = os.getenv("DEEP_RAG_API_TOKEN", "")
+        supplied = request.headers.get("X-API-Key", "")
+
+        if not expected:
+            return JSONResponse(
+                status_code=503,
+                content={"detail": "API security is not configured."}
+            )
+
+        if not secrets.compare_digest(
+            supplied.encode("utf-8"),
+            expected.encode("utf-8")
+        ):
+            return JSONResponse(
+                status_code=401,
+                content={"detail": "Unauthorized API request."}
+            )
+
+    return await call_next(request)
 
 
 # Register API routes
