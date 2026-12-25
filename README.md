@@ -2,29 +2,9 @@
 
 \# 🧠 Deep RAG Engine
 
-
-
 An advanced Retrieval-Augmented Generation (RAG) platform for intelligent document understanding, semantic retrieval, and evidence-based question answering.
 
-
-
-!\[Python](https://img.shields.io/badge/Python-3.12-blue)
-
-!\[FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
-
-!\[Streamlit](https://img.shields.io/badge/Streamlit-Frontend-FF4B4B)
-
-!\[FAISS](https://img.shields.io/badge/FAISS-Vector\_Search-orange)
-
-!\[Gemini](https://img.shields.io/badge/Gemini-Generative\_AI-blue)
-
-!\[Render](https://img.shields.io/badge/Render-Deployed-success)
-
-
-
 \## 🌐 Live Demo
-
-
 
 \- \*\*Application:\*\* https://deep-rag-engine1.streamlit.app/
 
@@ -32,31 +12,17 @@ An advanced Retrieval-Augmented Generation (RAG) platform for intelligent docume
 
 \- \*\*Cloud deployment branch:\*\* `cloud-optimization`
 
-
-
 Demo access may be restricted to authorized users.
-
-
 
 \## 📖 Project Overview
 
-
-
 Deep RAG Engine is an end-to-end document intelligence system that enables users to upload documents, retrieve relevant information, and generate context-aware answers supported by source citations.
-
-
 
 Unlike conventional chatbots that rely solely on pretrained knowledge, Deep RAG Engine retrieves relevant information from indexed documents before generating responses.
 
-
-
 The system integrates semantic search, keyword-based retrieval, intelligent document chunking, query rewriting, citation validation, and claim-level grounding verification within a modular architecture.
 
-
-
 \## 🎯 Project Objectives
-
-
 
 \- Enable intelligent interaction with unstructured documents.
 
@@ -70,15 +36,9 @@ The system integrates semantic search, keyword-based retrieval, intelligent docu
 
 \- Support lightweight and cost-efficient cloud deployment.
 
-
-
 \## ✨ Key Features
 
-
-
 \### Document Intelligence
-
-
 
 \- PDF, DOCX, and TXT document support.
 
@@ -90,11 +50,7 @@ The system integrates semantic search, keyword-based retrieval, intelligent docu
 
 \- File-level and content-level duplicate detection.
 
-
-
 \### Advanced Retrieval
-
-
 
 \- Dense vector embeddings.
 
@@ -108,11 +64,7 @@ The system integrates semantic search, keyword-based retrieval, intelligent docu
 
 \- Optional Cross-Encoder reranking in local mode.
 
-
-
 \### Answer Generation and Validation
-
-
 
 \- Gemini-powered answer generation.
 
@@ -126,11 +78,7 @@ The system integrates semantic search, keyword-based retrieval, intelligent docu
 
 \- Abstention when sufficient supporting evidence is unavailable.
 
-
-
 \### Interactive Dashboard
-
-
 
 \- Document upload and indexing.
 
@@ -146,11 +94,7 @@ The system integrates semantic search, keyword-based retrieval, intelligent docu
 
 \- Index saving and restoration.
 
-
-
 \## 🏗️ System Architecture
-
-
 
 ```mermaid
 
@@ -159,8 +103,6 @@ flowchart TD
 &#x20;   A\[User] --> B\[Streamlit Frontend]
 
 &#x20;   B --> C\[FastAPI Backend]
-
-
 
 &#x20;   C --> D\[Document Upload]
 
@@ -172,43 +114,29 @@ flowchart TD
 
 &#x20;   G --> H\[Embedding Generation]
 
-
-
 &#x20;   H --> I\[FAISS Vector Index]
 
 &#x20;   G --> J\[BM25 Keyword Index]
-
-
 
 &#x20;   C --> K\[User Query]
 
 &#x20;   K --> L\[Query Rewriting]
 
-
-
 &#x20;   L --> M\[Semantic Retrieval]
 
 &#x20;   L --> N\[Keyword Retrieval]
-
-
 
 &#x20;   I --> M
 
 &#x20;   J --> N
 
-
-
 &#x20;   M --> O\[Hybrid Retrieval - RRF]
 
 &#x20;   N --> O
 
-
-
 &#x20;   O --> P\[Optional Local Reranking]
 
 &#x20;   P --> Q\[Context Construction]
-
-
 
 &#x20;   Q --> R\[Gemini LLM]
 
@@ -222,11 +150,7 @@ flowchart TD
 
 ```
 
-
-
 \## 🛠️ Technology Stack
-
-
 
 | Category | Technologies |
 
@@ -262,11 +186,7 @@ flowchart TD
 
 | Cloud Hosting | Render, Streamlit Community Cloud |
 
-
-
 \## 📂 Project Structure
-
-
 
 ```text
 
@@ -352,71 +272,37 @@ Deep-RAG-Engine/
 
 ```
 
-
-
 \## ⚙️ How It Works
-
-
 
 \### 1. Document Ingestion
 
-
-
 Uploaded documents are processed to extract textual content and preserve source metadata.
-
-
 
 \### 2. Intelligent Chunking
 
-
-
 Extracted text is cleaned and divided into overlapping, sentence-aware chunks to preserve contextual information.
-
-
 
 \### 3. Embedding and Indexing
 
-
-
 Document chunks are converted into dense numerical embeddings and indexed using FAISS. A BM25 keyword index is maintained alongside the vector index.
-
-
 
 \### 4. Query Processing
 
-
-
 User questions are rewritten when appropriate to improve retrieval while preserving the original intent.
-
-
 
 \### 5. Hybrid Retrieval
 
-
-
 Semantic and keyword search results are combined using Reciprocal Rank Fusion. Optional Cross-Encoder reranking is available in local mode.
-
-
 
 \### 6. Answer Generation
 
-
-
 Retrieved document excerpts are supplied to Gemini to generate context-aware answers.
-
-
 
 \### 7. Response Validation
 
-
-
 Generated answers undergo citation validation and claim-level grounding verification before being presented to the user.
 
-
-
 \## 🚀 Local and Cloud Execution Modes
-
-
 
 | Feature | Local Mode | Cloud Mode |
 
@@ -442,27 +328,15 @@ Generated answers undergo citation validation and claim-level grounding verifica
 
 | Backend Upload Limit | 20 MB | 5 MB |
 
-
-
 The cloud configuration replaces resource-intensive local embedding models with API-based embeddings, allowing the application to operate on resource-constrained hosting infrastructure.
-
-
 
 Local and cloud embedding indexes are maintained separately because their embedding dimensions and models differ.
 
-
-
 \## 📈 Cloud Optimization
-
-
 
 The original application used locally hosted embedding and reranking models, which increased memory consumption.
 
-
-
 To support free-tier cloud deployment:
-
-
 
 \- Replaced local embeddings with Gemini API embeddings.
 
@@ -478,11 +352,7 @@ To support free-tier cloud deployment:
 
 \- Implemented shared-token backend authentication.
 
-
-
 \### Observed Local Memory Readings
-
-
 
 | Measurement | Memory |
 
@@ -492,19 +362,11 @@ To support free-tier cloud deployment:
 
 | Optimized cloud-mode initialization | 119.04 MiB |
 
-
-
 These measurements represent different workload stages and are not a controlled peak-memory benchmark.
-
-
 
 The optimized application successfully completed live document indexing and question answering on a Render instance with a 512 MB memory limit.
 
-
-
 \## 🔌 REST API Endpoints
-
-
 
 | Method | Endpoint | Description |
 
@@ -526,19 +388,11 @@ The optimized application successfully completed live document indexing and ques
 
 | POST | `/index/load` | Restore document index |
 
-
-
 Cloud-mode protected endpoints require an API authentication token.
-
-
 
 \## 💻 Installation and Setup
 
-
-
 \### Prerequisites
-
-
 
 \- Python 3.12
 
@@ -546,11 +400,7 @@ Cloud-mode protected endpoints require an API authentication token.
 
 \- Gemini API key
 
-
-
 \### 1. Clone the Repository
-
-
 
 ```bash
 
@@ -562,11 +412,7 @@ git checkout cloud-optimization
 
 ```
 
-
-
 \### 2. Create a Virtual Environment
-
-
 
 ```powershell
 
@@ -576,15 +422,9 @@ python -m venv venv
 
 ```
 
-
-
 \### 3. Install Dependencies
 
-
-
 For lightweight cloud mode:
-
-
 
 ```bash
 
@@ -592,11 +432,7 @@ pip install -r requirements.txt
 
 ```
 
-
-
 For local development with embedding and reranking models:
-
-
 
 ```bash
 
@@ -604,15 +440,9 @@ pip install -r requirements-dev.txt
 
 ```
 
-
-
 \### 4. Configure Environment Variables
 
-
-
 Create a `.env` file in the project root.
-
-
 
 ```env
 
@@ -628,11 +458,7 @@ DEEP\_RAG\_API\_TOKEN=your\_private\_api\_token
 
 ```
 
-
-
 Generate a secure API token:
-
-
 
 ```bash
 
@@ -640,15 +466,9 @@ python -c "import secrets; print(secrets.token\_hex(32))"
 
 ```
 
-
-
 Never commit API keys, authentication tokens, uploaded documents, or generated indexes to GitHub.
 
-
-
 \### 5. Start the Backend
-
-
 
 ```bash
 
@@ -656,15 +476,9 @@ python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 
 ```
 
-
-
 \### 6. Start the Frontend
 
-
-
 Open a second terminal, activate the virtual environment, and configure the same API token used by the backend.
-
-
 
 ```powershell
 
@@ -676,19 +490,13 @@ $env:DEEP\_RAG\_API\_URL = "http://127.0.0.1:8000"
 
 ```
 
-
-
 ```bash
 
 python -m streamlit run frontend/app.py --server.maxUploadSize 5
 
 ```
 
-
-
 Open:
-
-
 
 ```text
 
@@ -696,15 +504,9 @@ http://localhost:8501
 
 ```
 
-
-
 \## 🧪 Testing and Functional Validation
 
-
-
 The project includes tests covering:
-
-
 
 \- Document loading and preprocessing.
 
@@ -726,11 +528,7 @@ The project includes tests covering:
 
 \- Frontend API integration.
 
-
-
 \### Live Deployment Results
-
-
 
 | Functionality | Result |
 
@@ -754,19 +552,11 @@ The project includes tests covering:
 
 | Tested answer citation validity | 100% |
 
-
-
 The reported scores apply to the observed demonstration answers and do not represent overall model accuracy or a complete evaluation benchmark.
-
-
 
 \## ☁️ Cloud Deployment
 
-
-
 The application follows a separated frontend-backend deployment architecture.
-
-
 
 ```mermaid
 
@@ -788,8 +578,6 @@ flowchart LR
 
 ```
 
-
-
 \- \*\*Frontend:\*\* Streamlit Community Cloud
 
 \- \*\*Backend:\*\* Render Free Web Service
@@ -798,11 +586,7 @@ flowchart LR
 
 \- \*\*Backend memory limit:\*\* 512 MB
 
-
-
 \## 🔐 Security and Privacy
-
-
 
 \- API credentials are managed through environment variables.
 
@@ -816,15 +600,9 @@ flowchart LR
 
 \- Saved indexes contain extracted document content without encryption.
 
-
-
 The current implementation is intended for controlled portfolio demonstrations rather than public multi-tenant production workloads.
 
-
-
 \## ⚠️ Limitations
-
-
 
 \- Free hosting instances may experience cold-start delays.
 
@@ -842,11 +620,7 @@ The current implementation is intended for controlled portfolio demonstrations r
 
 \- Actual peak cloud memory utilization has not been independently measured.
 
-
-
 \## 🔮 Future Enhancements
-
-
 
 \- OCR-based scanned document processing.
 
@@ -860,37 +634,19 @@ The current implementation is intended for controlled portfolio demonstrations r
 
 \- Expanded retrieval and answer-quality evaluation.
 
-
-
 \## 👩‍💻 Author
-
-
 
 \*\*Deva Harshini Gutta\*\*
 
-
-
 B.Tech – Data Science
-
-
 
 Vignan Foundation for Science, Technology \& Research
 
-
-
 \- GitHub: https://github.com/DevaHarshini677
-
-
 
 \## 🙏 Acknowledgements
 
-
-
 This project draws architectural inspiration from modern Retrieval-Augmented Generation systems, including RAGFlow.
 
-
-
 Deep RAG Engine is implemented as a modular Python-based document intelligence application using open-source retrieval libraries and the Gemini API.
-
-
 
