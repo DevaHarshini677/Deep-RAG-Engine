@@ -42,7 +42,7 @@ class DeepRAGClient:
             or DEFAULT_API_URL
         ).rstrip("/")
 
-        self.connect_timeout = 5
+        self.connect_timeout = 15
 
         self.default_timeout = 120
 
@@ -118,7 +118,7 @@ class DeepRAGClient:
 
             except ValueError:
 
-                detail = "Backend returned an invalid response."
+                detail = f"Backend returned HTTP {response.status_code} with a non-JSON response."
 
             if isinstance(detail, list):
 
@@ -189,7 +189,7 @@ class DeepRAGClient:
         return self._request(
             "GET",
             "/health",
-            timeout=5
+            timeout=120
         )
 
 
