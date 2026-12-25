@@ -16,3 +16,8 @@ data/vector_index/
 
 # Testing cache
 .pytest_cache/
+# Generated evaluation results
+evaluation/results/
+
+# Streamlit secrets
+.streamlit/secrets.toml

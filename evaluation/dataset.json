@@ -1,0 +1,850 @@
+{
+    "dataset_name": "Deep RAG Engine Evaluation Benchmark",
+    "version": "1.0",
+    "description": "Synthetic benchmark for retrieval, answer quality, citation, grounding and abstention evaluation.",
+    "documents": [
+        {
+            "document_id": "DOC001",
+            "title": "Artificial Intelligence",
+            "text": "Artificial Intelligence enables computer systems to perform tasks that normally require human intelligence. These tasks include reasoning, planning, perception and decision making. Narrow AI is designed for specific tasks, while Artificial General Intelligence aims to perform a broad range of intellectual tasks. Expert systems use knowledge bases and rules to make decisions. Responsible AI emphasizes fairness, transparency, accountability and privacy."
+        },
+        {
+            "document_id": "DOC002",
+            "title": "Machine Learning",
+            "text": "Machine Learning enables systems to learn patterns from data. Supervised learning uses labeled training data. Unsupervised learning discovers patterns in unlabeled data. Reinforcement learning involves agents learning through rewards and penalties. Random Forest combines multiple decision trees. Overfitting occurs when a model learns training data too closely and generalizes poorly. Cross-validation evaluates models across different subsets of data."
+        },
+        {
+            "document_id": "DOC003",
+            "title": "Deep Learning",
+            "text": "Deep Learning uses neural networks with multiple layers. Convolutional Neural Networks are commonly used for image recognition. Recurrent Neural Networks process sequential data. Long Short-Term Memory networks help capture long-term dependencies in sequences. Backpropagation computes gradients used to update network parameters. Dropout randomly disables neurons during training to reduce overfitting. Transfer learning adapts pretrained models to new tasks."
+        },
+        {
+            "document_id": "DOC004",
+            "title": "Natural Language Processing",
+            "text": "Natural Language Processing enables computers to understand and generate human language. Tokenization divides text into smaller units. Named Entity Recognition identifies entities such as people, organizations and locations. Sentiment analysis identifies opinions and emotional polarity. Transformers use attention mechanisms to model relationships between tokens. Word embeddings represent words as numerical vectors. Retrieval-Augmented Generation retrieves external information to support language model responses."
+        },
+        {
+            "document_id": "DOC005",
+            "title": "Cloud Computing",
+            "text": "Cloud computing provides computing resources over a network. Infrastructure as a Service provides virtualized infrastructure. Platform as a Service provides environments for application development and deployment. Software as a Service delivers applications to users over the internet. Elasticity allows resources to expand or shrink according to demand. Load balancing distributes traffic across multiple servers. Virtualization enables multiple virtual machines to share physical hardware."
+        },
+        {
+            "document_id": "DOC006",
+            "title": "Cybersecurity",
+            "text": "Cybersecurity protects systems, networks and information. The CIA triad consists of confidentiality, integrity and availability. Encryption transforms readable information into an encoded form. Hashing generates a fixed-length digest from input data for a given hash algorithm. Multi-factor authentication requires multiple authentication factors. Firewalls control network traffic according to security rules. Phishing uses deceptive communications to obtain sensitive information."
+        },
+        {
+            "document_id": "DOC007",
+            "title": "Database Management",
+            "text": "Relational databases organize data into tables. A primary key uniquely identifies a record. A foreign key establishes a relationship with a referenced table. SQL is used to query and manage relational databases. Normalization reduces unnecessary data redundancy. Database indexes can improve query performance. ACID stands for atomicity, consistency, isolation and durability. Transactions group database operations into logical units of work."
+        },
+        {
+            "document_id": "DOC008",
+            "title": "Data Science",
+            "text": "Data Science combines statistics, programming and domain knowledge to extract insights from data. Data cleaning handles missing values, duplicates and inconsistent records. Exploratory Data Analysis investigates patterns and relationships. Feature engineering creates useful input variables for models. Precision measures the proportion of predicted positives that are correct. Recall measures the proportion of actual positives correctly identified. The F1 score is the harmonic mean of precision and recall."
+        },
+        {
+            "document_id": "DOC009",
+            "title": "Computer Networks",
+            "text": "Computer networks connect devices for communication and resource sharing. TCP provides reliable, ordered delivery of data. UDP provides connectionless communication without guaranteed delivery. DNS translates domain names into IP addresses. Routers forward packets between networks. Switches commonly forward frames within local networks. HTTP supports communication between web clients and servers. HTTPS protects HTTP communication using TLS."
+        },
+        {
+            "document_id": "DOC010",
+            "title": "Software Engineering",
+            "text": "Software Engineering applies systematic methods to software development and maintenance. The software development life cycle includes requirements, design, implementation, testing and maintenance. Agile development emphasizes iterative delivery and collaboration. Unit testing verifies individual software components. Integration testing verifies interactions between components. Git is a distributed version control system. Continuous integration frequently combines code changes and runs automated checks."
+        }
+    ],
+    "questions": [
+        {
+            "question_id": "Q001",
+            "question": "What is Artificial Intelligence?",
+            "reference_answer": "AI enables computers to perform tasks requiring human intelligence.",
+            "relevant_document_ids": [
+                "DOC001"
+            ],
+            "reference_evidence": [
+                "Artificial Intelligence enables computer systems to perform tasks that normally require human intelligence."
+            ],
+            "answerable": true,
+            "question_type": "factual",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q002",
+            "question": "How does Narrow AI differ from AGI?",
+            "reference_answer": "Narrow AI handles specific tasks, while AGI aims at broad intellectual capabilities.",
+            "relevant_document_ids": [
+                "DOC001"
+            ],
+            "reference_evidence": [
+                "Narrow AI is designed for specific tasks, while Artificial General Intelligence aims to perform a broad range of intellectual tasks."
+            ],
+            "answerable": true,
+            "question_type": "comparative",
+            "split": "test"
+        },
+        {
+            "question_id": "Q003",
+            "question": "What principles are emphasized by responsible AI?",
+            "reference_answer": "Fairness, transparency, accountability and privacy.",
+            "relevant_document_ids": [
+                "DOC001"
+            ],
+            "reference_evidence": [
+                "Responsible AI emphasizes fairness, transparency, accountability and privacy."
+            ],
+            "answerable": true,
+            "question_type": "factual",
+            "split": "test"
+        },
+        {
+            "question_id": "Q004",
+            "question": "How do expert systems make decisions?",
+            "reference_answer": "They use knowledge bases and rules.",
+            "relevant_document_ids": [
+                "DOC001"
+            ],
+            "reference_evidence": [
+                "Expert systems use knowledge bases and rules to make decisions."
+            ],
+            "answerable": true,
+            "question_type": "conceptual",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q005",
+            "question": "Which learning method requires labeled examples?",
+            "reference_answer": "Supervised learning.",
+            "relevant_document_ids": [
+                "DOC002"
+            ],
+            "reference_evidence": [
+                "Supervised learning uses labeled training data."
+            ],
+            "answerable": true,
+            "question_type": "paraphrased",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q006",
+            "question": "What is unsupervised learning?",
+            "reference_answer": "Learning that discovers patterns in unlabeled data.",
+            "relevant_document_ids": [
+                "DOC002"
+            ],
+            "reference_evidence": [
+                "Unsupervised learning discovers patterns in unlabeled data."
+            ],
+            "answerable": true,
+            "question_type": "factual",
+            "split": "test"
+        },
+        {
+            "question_id": "Q007",
+            "question": "How does reinforcement learning train an agent?",
+            "reference_answer": "Through rewards and penalties.",
+            "relevant_document_ids": [
+                "DOC002"
+            ],
+            "reference_evidence": [
+                "Reinforcement learning involves agents learning through rewards and penalties."
+            ],
+            "answerable": true,
+            "question_type": "conceptual",
+            "split": "test"
+        },
+        {
+            "question_id": "Q008",
+            "question": "What makes up a Random Forest model?",
+            "reference_answer": "Multiple decision trees.",
+            "relevant_document_ids": [
+                "DOC002"
+            ],
+            "reference_evidence": [
+                "Random Forest combines multiple decision trees."
+            ],
+            "answerable": true,
+            "question_type": "factual",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q009",
+            "question": "Why is cross-validation used?",
+            "reference_answer": "To evaluate models across different subsets of data.",
+            "relevant_document_ids": [
+                "DOC002"
+            ],
+            "reference_evidence": [
+                "Cross-validation evaluates models across different subsets of data."
+            ],
+            "answerable": true,
+            "question_type": "conceptual",
+            "split": "test"
+        },
+        {
+            "question_id": "Q010",
+            "question": "Which neural network architecture is commonly used for image recognition?",
+            "reference_answer": "Convolutional Neural Networks.",
+            "relevant_document_ids": [
+                "DOC003"
+            ],
+            "reference_evidence": [
+                "Convolutional Neural Networks are commonly used for image recognition."
+            ],
+            "answerable": true,
+            "question_type": "factual",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q011",
+            "question": "Which neural networks process sequential information?",
+            "reference_answer": "Recurrent Neural Networks.",
+            "relevant_document_ids": [
+                "DOC003"
+            ],
+            "reference_evidence": [
+                "Recurrent Neural Networks process sequential data."
+            ],
+            "answerable": true,
+            "question_type": "paraphrased",
+            "split": "test"
+        },
+        {
+            "question_id": "Q012",
+            "question": "What problem do LSTM networks help address?",
+            "reference_answer": "Capturing long-term dependencies in sequences.",
+            "relevant_document_ids": [
+                "DOC003"
+            ],
+            "reference_evidence": [
+                "Long Short-Term Memory networks help capture long-term dependencies in sequences."
+            ],
+            "answerable": true,
+            "question_type": "conceptual",
+            "split": "test"
+        },
+        {
+            "question_id": "Q013",
+            "question": "What is the purpose of backpropagation?",
+            "reference_answer": "To compute gradients used to update network parameters.",
+            "relevant_document_ids": [
+                "DOC003"
+            ],
+            "reference_evidence": [
+                "Backpropagation computes gradients used to update network parameters."
+            ],
+            "answerable": true,
+            "question_type": "conceptual",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q014",
+            "question": "How can pretrained models be adapted to new tasks?",
+            "reference_answer": "Through transfer learning.",
+            "relevant_document_ids": [
+                "DOC003"
+            ],
+            "reference_evidence": [
+                "Transfer learning adapts pretrained models to new tasks."
+            ],
+            "answerable": true,
+            "question_type": "paraphrased",
+            "split": "test"
+        },
+        {
+            "question_id": "Q015",
+            "question": "What does tokenization do?",
+            "reference_answer": "It divides text into smaller units.",
+            "relevant_document_ids": [
+                "DOC004"
+            ],
+            "reference_evidence": [
+                "Tokenization divides text into smaller units."
+            ],
+            "answerable": true,
+            "question_type": "factual",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q016",
+            "question": "Which NLP technique identifies people and organizations in text?",
+            "reference_answer": "Named Entity Recognition.",
+            "relevant_document_ids": [
+                "DOC004"
+            ],
+            "reference_evidence": [
+                "Named Entity Recognition identifies entities such as people, organizations and locations."
+            ],
+            "answerable": true,
+            "question_type": "paraphrased",
+            "split": "test"
+        },
+        {
+            "question_id": "Q017",
+            "question": "What is sentiment analysis used for?",
+            "reference_answer": "Identifying opinions and emotional polarity.",
+            "relevant_document_ids": [
+                "DOC004"
+            ],
+            "reference_evidence": [
+                "Sentiment analysis identifies opinions and emotional polarity."
+            ],
+            "answerable": true,
+            "question_type": "conceptual",
+            "split": "test"
+        },
+        {
+            "question_id": "Q018",
+            "question": "How does RAG support language model responses?",
+            "reference_answer": "By retrieving external information.",
+            "relevant_document_ids": [
+                "DOC004"
+            ],
+            "reference_evidence": [
+                "Retrieval-Augmented Generation retrieves external information to support language model responses."
+            ],
+            "answerable": true,
+            "question_type": "conceptual",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q019",
+            "question": "Which mechanism allows transformers to model token relationships?",
+            "reference_answer": "Attention mechanisms.",
+            "relevant_document_ids": [
+                "DOC004"
+            ],
+            "reference_evidence": [
+                "Transformers use attention mechanisms to model relationships between tokens."
+            ],
+            "answerable": true,
+            "question_type": "factual",
+            "split": "test"
+        },
+        {
+            "question_id": "Q020",
+            "question": "What does Infrastructure as a Service provide?",
+            "reference_answer": "Virtualized infrastructure.",
+            "relevant_document_ids": [
+                "DOC005"
+            ],
+            "reference_evidence": [
+                "Infrastructure as a Service provides virtualized infrastructure."
+            ],
+            "answerable": true,
+            "question_type": "factual",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q021",
+            "question": "Which cloud service provides application development environments?",
+            "reference_answer": "Platform as a Service.",
+            "relevant_document_ids": [
+                "DOC005"
+            ],
+            "reference_evidence": [
+                "Platform as a Service provides environments for application development and deployment."
+            ],
+            "answerable": true,
+            "question_type": "paraphrased",
+            "split": "test"
+        },
+        {
+            "question_id": "Q022",
+            "question": "What is cloud elasticity?",
+            "reference_answer": "The ability to expand or shrink resources according to demand.",
+            "relevant_document_ids": [
+                "DOC005"
+            ],
+            "reference_evidence": [
+                "Elasticity allows resources to expand or shrink according to demand."
+            ],
+            "answerable": true,
+            "question_type": "conceptual",
+            "split": "test"
+        },
+        {
+            "question_id": "Q023",
+            "question": "How is traffic distributed across multiple cloud servers?",
+            "reference_answer": "Using load balancing.",
+            "relevant_document_ids": [
+                "DOC005"
+            ],
+            "reference_evidence": [
+                "Load balancing distributes traffic across multiple servers."
+            ],
+            "answerable": true,
+            "question_type": "paraphrased",
+            "split": "test"
+        },
+        {
+            "question_id": "Q024",
+            "question": "What are the components of the CIA triad?",
+            "reference_answer": "Confidentiality, integrity and availability.",
+            "relevant_document_ids": [
+                "DOC006"
+            ],
+            "reference_evidence": [
+                "The CIA triad consists of confidentiality, integrity and availability."
+            ],
+            "answerable": true,
+            "question_type": "factual",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q025",
+            "question": "How does encryption differ from hashing?",
+            "reference_answer": "Encryption encodes readable information, while hashing produces a fixed-length digest.",
+            "relevant_document_ids": [
+                "DOC006"
+            ],
+            "reference_evidence": [
+                "Encryption transforms readable information into an encoded form.",
+                "Hashing generates a fixed-length digest from input data for a given hash algorithm."
+            ],
+            "answerable": true,
+            "question_type": "comparative",
+            "split": "test"
+        },
+        {
+            "question_id": "Q026",
+            "question": "What does multi-factor authentication require?",
+            "reference_answer": "Multiple authentication factors.",
+            "relevant_document_ids": [
+                "DOC006"
+            ],
+            "reference_evidence": [
+                "Multi-factor authentication requires multiple authentication factors."
+            ],
+            "answerable": true,
+            "question_type": "factual",
+            "split": "test"
+        },
+        {
+            "question_id": "Q027",
+            "question": "Which security mechanism controls network traffic?",
+            "reference_answer": "A firewall.",
+            "relevant_document_ids": [
+                "DOC006"
+            ],
+            "reference_evidence": [
+                "Firewalls control network traffic according to security rules."
+            ],
+            "answerable": true,
+            "question_type": "paraphrased",
+            "split": "test"
+        },
+        {
+            "question_id": "Q028",
+            "question": "What uniquely identifies a database record?",
+            "reference_answer": "A primary key.",
+            "relevant_document_ids": [
+                "DOC007"
+            ],
+            "reference_evidence": [
+                "A primary key uniquely identifies a record."
+            ],
+            "answerable": true,
+            "question_type": "factual",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q029",
+            "question": "How do foreign keys establish relationships?",
+            "reference_answer": "They reference a related table.",
+            "relevant_document_ids": [
+                "DOC007"
+            ],
+            "reference_evidence": [
+                "A foreign key establishes a relationship with a referenced table."
+            ],
+            "answerable": true,
+            "question_type": "conceptual",
+            "split": "test"
+        },
+        {
+            "question_id": "Q030",
+            "question": "Why is database normalization performed?",
+            "reference_answer": "To reduce unnecessary data redundancy.",
+            "relevant_document_ids": [
+                "DOC007"
+            ],
+            "reference_evidence": [
+                "Normalization reduces unnecessary data redundancy."
+            ],
+            "answerable": true,
+            "question_type": "conceptual",
+            "split": "test"
+        },
+        {
+            "question_id": "Q031",
+            "question": "What does ACID stand for?",
+            "reference_answer": "Atomicity, consistency, isolation and durability.",
+            "relevant_document_ids": [
+                "DOC007"
+            ],
+            "reference_evidence": [
+                "ACID stands for atomicity, consistency, isolation and durability."
+            ],
+            "answerable": true,
+            "question_type": "factual",
+            "split": "test"
+        },
+        {
+            "question_id": "Q032",
+            "question": "What problems are addressed during data cleaning?",
+            "reference_answer": "Missing values, duplicates and inconsistent records.",
+            "relevant_document_ids": [
+                "DOC008"
+            ],
+            "reference_evidence": [
+                "Data cleaning handles missing values, duplicates and inconsistent records."
+            ],
+            "answerable": true,
+            "question_type": "factual",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q033",
+            "question": "What is the purpose of exploratory data analysis?",
+            "reference_answer": "To investigate patterns and relationships.",
+            "relevant_document_ids": [
+                "DOC008"
+            ],
+            "reference_evidence": [
+                "Exploratory Data Analysis investigates patterns and relationships."
+            ],
+            "answerable": true,
+            "question_type": "conceptual",
+            "split": "test"
+        },
+        {
+            "question_id": "Q034",
+            "question": "How do precision and recall differ?",
+            "reference_answer": "Precision measures correct predicted positives, while recall measures correctly identified actual positives.",
+            "relevant_document_ids": [
+                "DOC008"
+            ],
+            "reference_evidence": [
+                "Precision measures the proportion of predicted positives that are correct.",
+                "Recall measures the proportion of actual positives correctly identified."
+            ],
+            "answerable": true,
+            "question_type": "comparative",
+            "split": "test"
+        },
+        {
+            "question_id": "Q035",
+            "question": "How is the F1 score defined?",
+            "reference_answer": "The harmonic mean of precision and recall.",
+            "relevant_document_ids": [
+                "DOC008"
+            ],
+            "reference_evidence": [
+                "The F1 score is the harmonic mean of precision and recall."
+            ],
+            "answerable": true,
+            "question_type": "factual",
+            "split": "test"
+        },
+        {
+            "question_id": "Q036",
+            "question": "What is the difference between TCP and UDP?",
+            "reference_answer": "TCP provides reliable ordered delivery, while UDP is connectionless without guaranteed delivery.",
+            "relevant_document_ids": [
+                "DOC009"
+            ],
+            "reference_evidence": [
+                "TCP provides reliable, ordered delivery of data.",
+                "UDP provides connectionless communication without guaranteed delivery."
+            ],
+            "answerable": true,
+            "question_type": "comparative",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q037",
+            "question": "Which service converts domain names into IP addresses?",
+            "reference_answer": "DNS.",
+            "relevant_document_ids": [
+                "DOC009"
+            ],
+            "reference_evidence": [
+                "DNS translates domain names into IP addresses."
+            ],
+            "answerable": true,
+            "question_type": "paraphrased",
+            "split": "test"
+        },
+        {
+            "question_id": "Q038",
+            "question": "What is the difference between routers and switches?",
+            "reference_answer": "Routers forward packets between networks, while switches commonly forward frames within local networks.",
+            "relevant_document_ids": [
+                "DOC009"
+            ],
+            "reference_evidence": [
+                "Routers forward packets between networks.",
+                "Switches commonly forward frames within local networks."
+            ],
+            "answerable": true,
+            "question_type": "comparative",
+            "split": "test"
+        },
+        {
+            "question_id": "Q039",
+            "question": "How does HTTPS protect web communication?",
+            "reference_answer": "It protects HTTP communication using TLS.",
+            "relevant_document_ids": [
+                "DOC009"
+            ],
+            "reference_evidence": [
+                "HTTPS protects HTTP communication using TLS."
+            ],
+            "answerable": true,
+            "question_type": "conceptual",
+            "split": "test"
+        },
+        {
+            "question_id": "Q040",
+            "question": "What are the stages of the software development life cycle?",
+            "reference_answer": "Requirements, design, implementation, testing and maintenance.",
+            "relevant_document_ids": [
+                "DOC010"
+            ],
+            "reference_evidence": [
+                "The software development life cycle includes requirements, design, implementation, testing and maintenance."
+            ],
+            "answerable": true,
+            "question_type": "factual",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q041",
+            "question": "How do unit testing and integration testing differ?",
+            "reference_answer": "Unit testing checks individual components, while integration testing checks interactions between components.",
+            "relevant_document_ids": [
+                "DOC010"
+            ],
+            "reference_evidence": [
+                "Unit testing verifies individual software components.",
+                "Integration testing verifies interactions between components."
+            ],
+            "answerable": true,
+            "question_type": "comparative",
+            "split": "test"
+        },
+        {
+            "question_id": "Q042",
+            "question": "What is Git?",
+            "reference_answer": "A distributed version control system.",
+            "relevant_document_ids": [
+                "DOC010"
+            ],
+            "reference_evidence": [
+                "Git is a distributed version control system."
+            ],
+            "answerable": true,
+            "question_type": "factual",
+            "split": "test"
+        },
+        {
+            "question_id": "Q043",
+            "question": "What is overfitting and which deep learning technique helps reduce it?",
+            "reference_answer": "Overfitting means learning training data too closely and generalizing poorly. Dropout helps reduce it.",
+            "relevant_document_ids": [
+                "DOC002",
+                "DOC003"
+            ],
+            "reference_evidence": [
+                "Overfitting occurs when a model learns training data too closely and generalizes poorly.",
+                "Dropout randomly disables neurons during training to reduce overfitting."
+            ],
+            "answerable": true,
+            "question_type": "multi_document",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q044",
+            "question": "How can NLP represent words numerically, and what does feature engineering create?",
+            "reference_answer": "Word embeddings represent words as numerical vectors, while feature engineering creates useful input variables.",
+            "relevant_document_ids": [
+                "DOC004",
+                "DOC008"
+            ],
+            "reference_evidence": [
+                "Word embeddings represent words as numerical vectors.",
+                "Feature engineering creates useful input variables for models."
+            ],
+            "answerable": true,
+            "question_type": "multi_document",
+            "split": "test"
+        },
+        {
+            "question_id": "Q045",
+            "question": "How do cloud load balancing and network routers handle traffic?",
+            "reference_answer": "Load balancing distributes traffic across servers, while routers forward packets between networks.",
+            "relevant_document_ids": [
+                "DOC005",
+                "DOC009"
+            ],
+            "reference_evidence": [
+                "Load balancing distributes traffic across multiple servers.",
+                "Routers forward packets between networks."
+            ],
+            "answerable": true,
+            "question_type": "multi_document",
+            "split": "test"
+        },
+        {
+            "question_id": "Q046",
+            "question": "Who invented the first artificial intelligence system?",
+            "reference_answer": "The provided documents do not contain sufficient information to answer this question.",
+            "relevant_document_ids": [],
+            "reference_evidence": [],
+            "answerable": false,
+            "question_type": "unanswerable",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q047",
+            "question": "What is the exact training accuracy of Random Forest?",
+            "reference_answer": "The provided documents do not contain sufficient information to answer this question.",
+            "relevant_document_ids": [],
+            "reference_evidence": [],
+            "answerable": false,
+            "question_type": "unanswerable",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q048",
+            "question": "How many layers does ResNet-152 contain?",
+            "reference_answer": "The provided documents do not contain sufficient information to answer this question.",
+            "relevant_document_ids": [],
+            "reference_evidence": [],
+            "answerable": false,
+            "question_type": "unanswerable",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q049",
+            "question": "What is the maximum token limit of GPT-4?",
+            "reference_answer": "The provided documents do not contain sufficient information to answer this question.",
+            "relevant_document_ids": [],
+            "reference_evidence": [],
+            "answerable": false,
+            "question_type": "unanswerable",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q050",
+            "question": "What is the monthly price of an AWS EC2 instance?",
+            "reference_answer": "The provided documents do not contain sufficient information to answer this question.",
+            "relevant_document_ids": [],
+            "reference_evidence": [],
+            "answerable": false,
+            "question_type": "unanswerable",
+            "split": "calibration"
+        },
+        {
+            "question_id": "Q051",
+            "question": "What is the exact key length of AES-256?",
+            "reference_answer": "The provided documents do not contain sufficient information to answer this question.",
+            "relevant_document_ids": [],
+            "reference_evidence": [],
+            "answerable": false,
+            "question_type": "unanswerable",
+            "split": "test"
+        },
+        {
+            "question_id": "Q052",
+            "question": "Who invented the SQL programming language?",
+            "reference_answer": "The provided documents do not contain sufficient information to answer this question.",
+            "relevant_document_ids": [],
+            "reference_evidence": [],
+            "answerable": false,
+            "question_type": "unanswerable",
+            "split": "test"
+        },
+        {
+            "question_id": "Q053",
+            "question": "What is the average salary of a data scientist in India?",
+            "reference_answer": "The provided documents do not contain sufficient information to answer this question.",
+            "relevant_document_ids": [],
+            "reference_evidence": [],
+            "answerable": false,
+            "question_type": "unanswerable",
+            "split": "test"
+        },
+        {
+            "question_id": "Q054",
+            "question": "What is the maximum transmission speed of Wi-Fi 7?",
+            "reference_answer": "The provided documents do not contain sufficient information to answer this question.",
+            "relevant_document_ids": [],
+            "reference_evidence": [],
+            "answerable": false,
+            "question_type": "unanswerable",
+            "split": "test"
+        },
+        {
+            "question_id": "Q055",
+            "question": "Who created the Python programming language?",
+            "reference_answer": "The provided documents do not contain sufficient information to answer this question.",
+            "relevant_document_ids": [],
+            "reference_evidence": [],
+            "answerable": false,
+            "question_type": "unanswerable",
+            "split": "test"
+        },
+        {
+            "question_id": "Q056",
+            "question": "What is the capital of Japan?",
+            "reference_answer": "The provided documents do not contain sufficient information to answer this question.",
+            "relevant_document_ids": [],
+            "reference_evidence": [],
+            "answerable": false,
+            "question_type": "unanswerable",
+            "split": "test"
+        },
+        {
+            "question_id": "Q057",
+            "question": "What was the release date of TensorFlow?",
+            "reference_answer": "The provided documents do not contain sufficient information to answer this question.",
+            "relevant_document_ids": [],
+            "reference_evidence": [],
+            "answerable": false,
+            "question_type": "unanswerable",
+            "split": "test"
+        },
+        {
+            "question_id": "Q058",
+            "question": "Which company owns the largest cloud data center?",
+            "reference_answer": "The provided documents do not contain sufficient information to answer this question.",
+            "relevant_document_ids": [],
+            "reference_evidence": [],
+            "answerable": false,
+            "question_type": "unanswerable",
+            "split": "test"
+        },
+        {
+            "question_id": "Q059",
+            "question": "What is the exact number of parameters in BERT Base?",
+            "reference_answer": "The provided documents do not contain sufficient information to answer this question.",
+            "relevant_document_ids": [],
+            "reference_evidence": [],
+            "answerable": false,
+            "question_type": "unanswerable",
+            "split": "test"
+        },
+        {
+            "question_id": "Q060",
+            "question": "What is the current version of the Linux kernel?",
+            "reference_answer": "The provided documents do not contain sufficient information to answer this question.",
+            "relevant_document_ids": [],
+            "reference_evidence": [],
+            "answerable": false,
+            "question_type": "unanswerable",
+            "split": "test"
+        }
+    ]
+}
